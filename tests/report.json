@@ -1,0 +1,410 @@
+{
+  "base": "http://127.0.0.1:4173/oantr/",
+  "viewports": [
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "pageChecks": [
+    {
+      "page": "index.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "registry.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "classification.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "about.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "media.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "submit.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "editor.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "404.html",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=A108",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=V486",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G057",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G089",
+      "width": 360,
+      "height": 800,
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "registry.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "classification.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "about.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "media.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "submit.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "editor.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "404.html",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=A108",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=V486",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G057",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G089",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "registry.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "classification.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "about.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "media.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "submit.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "editor.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "404.html",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=A108",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=V486",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G057",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G089",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "registry.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "classification.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "about.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "media.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "submit.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "editor.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "404.html",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=A108",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=V486",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G057",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G089",
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "registry.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "classification.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "about.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "media.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "submit.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "editor.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "404.html",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=A108",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=V486",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G057",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "page": "object.html?id=G089",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "Все страницы: 360×800, без горизонтального переполнения",
+    "Все страницы: 390×844, без горизонтального переполнения",
+    "Все страницы: 768×1024, без горизонтального переполнения",
+    "Все страницы: 1366×768, без горизонтального переполнения",
+    "Все страницы: 1920×1080, без горизонтального переполнения",
+    "Внутренние ссылки: 44 адресов",
+    "Мобильное меню: клавиатура, Escape и возврат фокуса",
+    "Светлая и тёмная темы сохраняются после перезагрузки",
+    "Поиск по номеру, названию и описанию; фильтры, сортировки, URL, виды, пустая выдача",
+    "Избранное, история просмотров и случайный объект",
+    "Досье: оглавление, копирование, печать; аудио: пауза, перемотка, громкость, длительность, волна",
+    "Резервный аудиоплеер без Web Audio API",
+    "Материал Г057 заблокирован и не содержит разблокировки или изображения",
+    "Заявка: ошибки, коллизия номера, XSS, протоколы, черновик, предпросмотр, Markdown, короткий и длинный URL, подтверждение очистки",
+    "Редактор: загрузка, импорт, предпросмотр, JSON-досье и индекс, новый объект и коллизии; реестр на диске не изменён",
+    "Обработка недоступного хранилища, ошибки загрузки, неверного номера и вложенного URL 404",
+    "Нет непредвиденных ошибок JavaScript и консоли",
+    "Оригинал аудио сохранён; SHA-256 копии совпадает"
+  ],
+  "consoleErrors": [],
+  "brokenLinks": [],
+  "result": "passed"
+}

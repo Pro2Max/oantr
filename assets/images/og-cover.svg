@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#8b9caf" stroke-opacity=".13"/></pattern></defs>
+  <path fill="#f2f1ec" d="M0 0h1200v630H0z"/>
+  <path fill="#101d2b" d="M0 0h1200v120H0z"/>
+  <text x="65" y="76" fill="#f2f1ec" font-family="Arial,sans-serif" font-size="38" font-weight="bold" letter-spacing="6">ОАНТР</text>
+  <path d="M285 38v48" stroke="#526171"/>
+  <text x="315" y="61" fill="#c5cdd5" font-family="Arial,sans-serif" font-size="16">Обезвреживание аномалий</text>
+  <text x="315" y="85" fill="#c5cdd5" font-family="Arial,sans-serif" font-size="16">на территории РФ</text>
+  <text x="65" y="197" fill="#626971" font-family="monospace" font-size="15" letter-spacing="3">АРХИВ АНОМАЛЬНОГО</text>
+  <g fill="#20252b" font-family="Georgia,serif" font-size="63"><text x="60" y="297">Единый реестр</text><text x="60" y="375">аномальных</text><text x="60" y="453">объектов</text></g>
+  <path d="M65 501h590" stroke="#cbd0d0"/>
+  <text x="65" y="547" fill="#626971" font-family="Arial,sans-serif" font-size="16">Независимая вселенная документального хоррора</text>
+  <path fill="#192d42" d="M750 160h400v420H750z"/>
+  <path fill="url(#grid)" d="M750 160h400v420H750z"/>
+  <path d="M766 176h368v388H766z" fill="none" stroke="#8b9caf" stroke-opacity=".3"/>
+  <g fill="none" stroke="#bac7d1"><circle cx="950" cy="366" r="137" stroke-opacity=".3"/><circle cx="950" cy="366" r="122" stroke-dasharray="3 5" stroke-opacity=".25"/><path d="M790 366h320" stroke-opacity=".2"/>
+    <g transform="translate(878 276) scale(1.2)"><path d="M8 8h104v65c0 29-24 49-52 63C32 122 8 102 8 73Z" stroke-width="3"/><path d="M17 17h86v55c0 24-20 42-43 55-23-13-43-31-43-55Z"/><path d="M60 30 86 75 60 97 34 75Z" stroke-width="3"/><path d="m60 41 17 30-17-6-17 6Z" fill="#bac7d1"/><path d="M60 66v23M28 76h22m20 0h22M60 22v12" stroke-width="2"/><circle cx="60" cy="75" r="4" fill="#bac7d1"/></g>
+  </g>
+  <text x="786" y="211" fill="#bac7d1" font-family="monospace" font-size="11" letter-spacing="2">ОАНТР / РЕЕСТР</text>
+  <text x="786" y="544" fill="#bac7d1" font-family="monospace" font-size="11" letter-spacing="1">ХУДОЖЕСТВЕННЫЙ ПРОЕКТ</text>
+</svg>
