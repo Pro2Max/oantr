@@ -1,5 +1,5 @@
 import {el,link,button,sectionHeading,CLASSES,dossier,download,notify,mediaURL,normalize,scrollToElement} from './core.js';
-import {field,parseNumber} from './forms.js';
+import {field,parseNumber} from './form-fields.js';
 
 export function editor(main,objects,index){
   main.append(sectionHeading('Локальный инструмент / Без доступа к репозиторию','Редактор досье','Заполните документ, проверьте макет и скачайте файлы. Редактор только создаёт локальные JSON-файлы; публикацию выполняет владелец проекта.'),el('p',{class:'note-panel'},'Для добавления понадобятся два файла: досье в data/objects/ и обновлённый data/objects.json. Для изменения существующего досье выберите его ниже. Ничего не записывается в репозиторий автоматически.'));

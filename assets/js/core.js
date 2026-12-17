@@ -59,14 +59,15 @@ export function favoriteButton(o){const b=button('',()=>{const ids=storage.get('
 export function objectCard(o){return el('article',{class:'object-card'},el('div',{class:'card-meta'},el('span',{class:'mono'},o.number),favoriteButton(o)),badge(o.class),el('h3',{},link(objectURL(o.id),o.name)),el('p',{},o.summary),el('div',{class:'card-bottom'},el('span',{class:'micro'},o.type),link(objectURL(o.id),'Открыть досье','text-link')));}
 export function sectionHeading(kicker,title,text){return el('div',{class:'page-heading'},el('p',{class:'eyebrow'},kicker),el('h1',{},title),text&&el('p',{class:'lead'},text));}
 export function blockedMedia(){return el('div',{class:'blocked-media'},icon('lock'),el('strong',{},'ВИЗУАЛЬНЫЙ МАТЕРИАЛ ЗАБЛОКИРОВАН'),el('p',{},'Просмотр запрещён в целях обеспечения безопасности персонала'),el('small',{},'Декоративный элемент художественного проекта. Изображение отсутствует.'));}
-export function dossier(o,{preview=false}={}){
+export function dossier(o,{preview=false,richRenderer}={}){
   const article=el('article',{class:'dossier'+(preview?' dossier-preview':'')});
   article.append(el('header',{class:'document-header'},el('div',{class:'document-top'},el('span',{class:'eyebrow'},preview?'Предварительный просмотр · не опубликовано':'ОАНТР / Архивное досье'),el('span',{class:'stamp'},'СЕКРЕТНО')),el('p',{class:'document-number mono'},'ОБЪЕКТ / '+o.number),el('h1',{},o.name),el('div',{class:'document-meta'},badge(o.class),el('span',{},o.type)),el('p',{class:'document-summary'},o.summary)));
   const sections=Array.isArray(o.sections)?o.sections:[];
   for(const [i,s] of sections.entries()) {
     const id=(preview?'preview-':'')+'section-'+i;
     const section=el('section',{id,class:'document-section'},el('h2',{},el('span',{class:'section-index mono'},String(i+1).padStart(2,'0')),s.title));
-    if(Array.isArray(s.paragraphs))s.paragraphs.forEach(p=>section.append(el('p',{},p)));
+    if(Array.isArray(s.rich)&&richRenderer)section.append(richRenderer(s.rich));
+    else if(Array.isArray(s.paragraphs))s.paragraphs.forEach(p=>section.append(el('p',{},p)));
     if(Array.isArray(s.items)&&s.items.length)section.append(el('ul',{class:'document-list'},s.items.map(p=>el('li',{},p))));
     article.append(section);
   }

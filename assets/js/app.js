@@ -108,7 +108,7 @@ async function start(){
     if(page==='object')await objectPage(objects);
     if(page==='classification')classification(objects);
     if(page==='media')await media(objects);
-    if(page==='submit'){const {submission}=await import('./forms.js');submission(main,objects);}
+    if(page==='submit'){const {submission}=await import('./forms.js');await submission(main,objects);}
     if(page==='editor'){const {editor}=await import('./editor.js');editor(main,objects,index);}
   }catch(error){main.replaceChildren(sectionHeading('Ошибка загрузки','Архив временно недоступен','Не удалось загрузить данные. Проверьте соединение и повторите попытку.'),button('Повторить загрузку',()=>location.reload()),el('p',{class:'micro'},'При локальном запуске откройте сайт через HTTP-сервер, а не как файл.'));console.error(error);}
 }

@@ -20,6 +20,7 @@ PAGES = {
 THEME = "try{const t=JSON.parse(localStorage.getItem('oantr-theme'));document.documentElement.dataset.theme=(t==='dark'||t==='light')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}"
 BASE_404 = "const p=location.pathname.split('/').filter(Boolean);const b=document.createElement('base');b.href=location.origin+((location.hostname.endsWith('.github.io')&&p.length>1)||p[0]==='oantr'?'/'+p[0]+'/':'/');document.head.append(b);"
 for filename, (page, title, description) in PAGES.items():
+    composer_css = '  <link rel="stylesheet" href="assets/css/composer.css">\n' if page=='submit' else ''
     html = f'''<!doctype html>
 <html lang="ru" data-theme="light">
 <head>
@@ -44,7 +45,7 @@ for filename, (page, title, description) in PAGES.items():
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <script>{THEME}</script>
   <link rel="stylesheet" href="assets/css/style.css">
-  <script type="module" src="assets/js/app.js"></script>
+{composer_css}  <script type="module" src="assets/js/app.js"></script>
 </head>
 <body data-page="{page}">
   <a class="skip-link" href="#main">Перейти к содержанию</a>

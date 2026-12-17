@@ -33,6 +33,8 @@ def run(base, executable):
                 response=page.goto(urljoin(base,path))
                 assert response.status==200,(path,response.status)
                 page.wait_for_selector('#main h1')
+                if path=='submit.html':
+                    page.wait_for_selector('.submission-form[data-ready=true]')
                 if path=='media.html' or path.endswith('G089'):
                     page.wait_for_selector('.audio-custom')
                 assert page.locator('#main h1').count()==1,path
@@ -176,7 +178,7 @@ def run(base, executable):
         values={'author':'Архивный автор','name':'Проверка формы','number':'Г089','type':'Предмет',
                 'description':'Проверочный текст вымышленной заявки. Не публиковать.',
                 'properties':'Проверочное описание свойств.','safety':'Проверочное описание мер безопасности.'}
-        for name,value in values.items():page.locator('#field-'+name).fill(value)
+        for name,value in values.items():page.locator(('#rich-' if name in ['description','properties','safety'] else '#field-')+name).fill(value)
         page.locator('#field-class').select_option('Г')
         expect(page.locator('.number-warning')).to_be_visible()
         page.locator('#field-number').fill('Г123')
@@ -210,7 +212,7 @@ def run(base, executable):
         with tempfile.TemporaryDirectory() as temp:
             dest=Path(temp)/'application.md';downloaded.value.save_as(dest)
             assert values['description'] in dest.read_text(encoding='utf-8')
-        page.locator('#field-description').fill('Длинный текст заявки. '*900)
+        page.locator('#rich-description').fill('Длинный текст заявки. '*900)
         page.get_by_role('button',name='Подготовить заявку',exact=True).click()
         query=parse_qs(urlsplit(page.locator('#github-continue').get_attribute('href')).query)
         assert 'body' not in query
@@ -222,6 +224,7 @@ def run(base, executable):
         page.once('dialog',lambda d:d.accept())
         page.get_by_role('button',name='Очистить черновик',exact=True).click()
         assert page.locator('#field-author').input_value()==''
+        page.wait_for_function("localStorage.getItem('oantr-submission-draft')===null")
         assert page.evaluate("localStorage.getItem('oantr-submission-draft')") is None
         record('Заявка: ошибки, коллизия номера, XSS, протоколы, черновик, предпросмотр, Markdown, короткий и длинный URL, подтверждение очистки')
         # Редактор: существующее досье, корректные JSON, новый объект, коллизия номера.
