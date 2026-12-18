@@ -65,7 +65,7 @@ export function dossier(o,{preview=false,richRenderer}={}){
   const sections=Array.isArray(o.sections)?o.sections:[];
   for(const [i,s] of sections.entries()) {
     const id=(preview?'preview-':'')+'section-'+i;
-    const section=el('section',{id,class:'document-section'},el('h2',{},el('span',{class:'section-index mono'},String(i+1).padStart(2,'0')),s.title));
+    const section=el('section',{id,class:'document-section'+(s.emphasis==='notice'?' document-notice':'')},el('h2',{},el('span',{class:'section-index mono'},String(i+1).padStart(2,'0')),s.title));
     if(Array.isArray(s.rich)&&richRenderer)section.append(richRenderer(s.rich));
     else if(Array.isArray(s.paragraphs))s.paragraphs.forEach(p=>section.append(el('p',{},p)));
     if(Array.isArray(s.items)&&s.items.length)section.append(el('ul',{class:'document-list'},s.items.map(p=>el('li',{},p))));

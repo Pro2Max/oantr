@@ -9,9 +9,14 @@ from urllib.parse import urljoin, urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
+INDEX=json.loads((ROOT/'data/objects.json').read_text(encoding='utf-8'))
+OBJECT_COUNT=len(INDEX['objects'])
+OBJECTS=[{**json.loads((ROOT/'data/objects'/row['file']).read_text(encoding='utf-8')),**row} for row in INDEX['objects']]
+G_COUNT=sum(obj['class']=='Г' for obj in OBJECTS)
+LATEST_NAME=max(OBJECTS,key=lambda obj:(obj['addedAt'],obj.get('order',0)))['name']
 SIZES=[(360,800),(390,844),(768,1024),(1366,768),(1920,1080)]
 PAGES=['index.html','registry.html','classification.html','about.html','media.html','submit.html','editor.html','404.html',
-       'object.html?id=A108','object.html?id=V486','object.html?id=G057','object.html?id=G089']
+       *['object.html?id='+row['id'] for row in INDEX['objects']]]
 
 def run(base, executable):
     report={'base':base,'viewports':SIZES,'pageChecks':[],'checks':[],'consoleErrors':[],'brokenLinks':[]}
@@ -87,15 +92,15 @@ def run(base, executable):
         search=page.locator('#registry-search')
         for query in ['Г089','Г-089','G089','089','Вирус счастья','эйфория']:
             search.fill(query)
-            expect(page.locator('.results-count')).to_have_text('Найдено объектов: 1 / 4')
+            expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: 1 / {OBJECT_COUNT}')
             expect(page.locator('#registry-results')).to_contain_text('Вирус счастья')
         search.fill('хрущевка')
-        expect(page.locator('.results-count')).to_have_text('Найдено объектов: 1 / 4')
+        expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: 1 / {OBJECT_COUNT}')
         page.get_by_role('button',name='Сбросить',exact=True).click()
         page.locator('#class-filter').select_option('Г')
-        expect(page.locator('.results-count')).to_have_text('Найдено объектов: 2 / 4')
+        expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: {G_COUNT} / {OBJECT_COUNT}')
         page.locator('#type-filter').select_option('Изображение')
-        expect(page.locator('.results-count')).to_have_text('Найдено объектов: 1 / 4')
+        expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: 1 / {OBJECT_COUNT}')
         page.get_by_role('button',name='Карточки',exact=True).click()
         assert page.locator('.object-card').count()==1
         url=page.url;page.reload();page.wait_for_selector('.object-card')
@@ -106,7 +111,7 @@ def run(base, executable):
         page.locator('#sort-filter').select_option('name')
         assert page.locator('.object-card h3').first.inner_text()=='Бесконечная хрущёвка'
         page.locator('#sort-filter').select_option('date')
-        assert page.locator('.object-card h3').first.inner_text()=='Вирус счастья'
+        assert page.locator('.object-card h3').first.inner_text()==LATEST_NAME
         page.locator('#sort-filter').select_option('number')
         assert page.locator('.object-card h3').first.inner_text()=='Фотография'
         search.fill('нет-такого-объекта')
@@ -116,9 +121,9 @@ def run(base, executable):
         # Избранное и история.
         page.get_by_role('button',name='В избранное: Г057',exact=True).click()
         page.locator('#favorites-filter').check()
-        expect(page.locator('.results-count')).to_have_text('Найдено объектов: 1 / 4')
+        expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: 1 / {OBJECT_COUNT}')
         page.reload();page.wait_for_selector('.object-card')
-        expect(page.locator('.results-count')).to_have_text('Найдено объектов: 1 / 4')
+        expect(page.locator('.results-count')).to_have_text(f'Найдено объектов: 1 / {OBJECT_COUNT}')
         page.goto(urljoin(base,'object.html?id=G089'))
         page.wait_for_selector('.audio-custom')
         page.goto(base);page.wait_for_selector('.hero')
@@ -240,7 +245,7 @@ def run(base, executable):
             assert exported['name']=='Сухарики' and exported['class']=='А'
             with page.expect_download() as downloaded:page.get_by_role('button',name='Скачать objects.json',exact=True).click()
             index_path=Path(temp)/'objects.json';downloaded.value.save_as(index_path)
-            assert len(json.loads(index_path.read_text(encoding='utf-8'))['objects'])==4
+            assert len(json.loads(index_path.read_text(encoding='utf-8'))['objects'])==OBJECT_COUNT
             page.locator('input[type=file]').set_input_files(dossier_path)
             expect(page.locator('#field-editor-name')).to_have_value('Сухарики')
         page.screenshot(path=str(ROOT/'screenshots'/'editor-1366.png'),full_page=True)
@@ -260,8 +265,8 @@ def run(base, executable):
             with page.expect_download() as downloaded:page.get_by_role('button',name='Скачать objects.json',exact=True).click()
             dest=Path(temp)/'objects.json';downloaded.value.save_as(dest)
             updated=json.loads(dest.read_text(encoding='utf-8'))
-            assert len(updated['objects'])==5 and updated['objects'][-1]['id']=='A109'
-        assert len(json.loads((ROOT/'data/objects.json').read_text(encoding='utf-8'))['objects'])==4
+            assert len(updated['objects'])==OBJECT_COUNT+1 and updated['objects'][-1]['id']=='A109'
+        assert len(json.loads((ROOT/'data/objects.json').read_text(encoding='utf-8'))['objects'])==OBJECT_COUNT
         record('Редактор: загрузка, импорт, предпросмотр, JSON-досье и индекс, новый объект и коллизии; реестр на диске не изменён')
         # Ошибки загрузки и отсутствие localStorage.
         restricted=context.new_page()

@@ -4,6 +4,7 @@
     {"id":"A108","file":"A108.json","addedAt":"2026-12-17","order":1},
     {"id":"V486","file":"V486.json","addedAt":"2026-12-17","order":2},
     {"id":"G057","file":"G057.json","addedAt":"2026-12-17","order":3},
-    {"id":"G089","file":"G089.json","addedAt":"2026-12-17","order":4}
+    {"id":"G089","file":"G089.json","addedAt":"2026-12-17","order":4},
+    {"id":"G068","file":"G068.json","addedAt":"2026-12-18","order":5}
   ]
 }

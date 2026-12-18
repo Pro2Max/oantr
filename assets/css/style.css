@@ -25,3 +25,10 @@ body[data-page=submit] main,body[data-page=editor] main{max-width:1050px}.submis
 
 /* Основной текст документов сохраняет размер 16 px и на телефоне. */
 @media screen{.document-section p,.document-list,.prose p,.classification-intro,.classification-row>div>p:not(.eyebrow),.lead,.hero-description{font-size:1rem}.document-section .micro{font-size:.8125rem}.document-section .blocked-media p{font-size:.8125rem}.document-section .warning-note{font-size:.8125rem!important}}
+
+/* Служебное примечание — необязательный вариант раздела досье. */
+.document-section.document-notice{margin-top:35px;padding:24px 26px;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--soft)}
+.document-notice h2{color:var(--red)}
+.document-notice p:last-child{font-weight:600}
+@media(max-width:600px){.document-section.document-notice{padding:20px 17px;margin-top:28px}}
+@media print{.document-section.document-notice{break-inside:avoid;border-color:#aaa;border-left-color:#971f24;background:#f6f6f6}}
